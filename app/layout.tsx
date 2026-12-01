@@ -1,35 +1,38 @@
-import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Inter, Cormorant_Garamond } from "next/font/google";
 import "./globals.css";
-import Sidebar from "./components/Sidebar";
-import MobileNav from "./components/MobileNav";
 
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
 });
 
+const cormorant = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["500", "600"],
+  variable: "--font-cormorant",
+});
+
 export const metadata: Metadata = {
-  title: "Hoitohuone Zenni - Energiahoitoa Lappeenrannassa",
-  description: "Hoitohuone Zenni tarjoaa BodyMind energiahoitoa Lappeenrannassa. Varaa aika hoitoon.",
+  title: "Hoitohuone Zen'ni - Energiahoitoa Lappeenrannassa",
+  description:
+    "Energeettistä jäsenkorjausta, kivunhoitoa ja mielen hyvinvoinnin tukea Lappeenrannassa ja etähoitona. Varaa aika verkossa.",
 };
 
+export const viewport: Viewport = {
+  themeColor: "#2b2060",
+};
+
+// First wave: single page. Sidebar/MobileNav come back when the other pages are ready.
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fi">
-      <body className={`${inter.variable} antialiased`}>
-        <Sidebar />
-        <MobileNav />
-
-        <main className="min-h-screen bg-white lg:ml-64 pt-16 lg:pt-0">
-          <div className="max-w-4xl mx-auto px-6 py-12 lg:px-12 lg:py-16">
-            {children}
-          </div>
-        </main>
+    <html lang="fi" className="scroll-smooth">
+      <body className={`${inter.variable} ${cormorant.variable} antialiased`}>
+        {children}
       </body>
     </html>
   );
