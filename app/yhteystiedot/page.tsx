@@ -1,4 +1,9 @@
+import Link from 'next/link';
 import ContactForm from '../components/ContactForm';
+
+// Contact form disabled: sending needs EMAIL_USER + EMAIL_PASS (Gmail app password) in Vercel,
+// which are not set, so the form only returns an error. Set to true once configured.
+const SHOW_CONTACT_FORM = false;
 
 export default function ContactPage() {
   return (
@@ -7,23 +12,30 @@ export default function ContactPage() {
         <h1 className="text-4xl lg:text-5xl font-semibold text-gray-900 leading-tight">
           Yhteystiedot
         </h1>
-        <p className="text-xl text-gray-600 leading-relaxed">
-          Ota yhteyttä tai tule käymään
-        </p>
+        {/* Hidden subtitle: <p className="text-xl text-gray-600 leading-relaxed">Ota yhteyttä tai tule käymään</p> */}
       </section>
 
-      <div className="pt-8 border-t border-gray-200">
-        <div className="bg-gray-100 rounded-lg h-64 lg:h-80 flex items-center justify-center mb-8">
-          <p className="text-gray-400 text-center px-4">
-            Kuva rakennuksesta tai sisäänkäynnistä
-          </p>
+      {/* Map sits where the "Kuva rakennuksesta tai sisäänkäynnistä" placeholder was. */}
+      <section className="pt-8 border-t border-gray-200">
+        {/* Hidden heading: <h2 className="text-2xl font-semibold text-gray-900 mb-6">Löydä perille</h2> */}
+        <div className="rounded-lg overflow-hidden h-72 lg:h-96 w-full">
+          <iframe
+            src="https://maps.google.com/maps?q=Salpapuistonkatu+7,+53850+Lappeenranta&output=embed"
+            title="Kartta: Salpapuistonkatu 7, Lappeenranta"
+            width="100%"
+            height="100%"
+            style={{ border: 0 }}
+            allowFullScreen
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+          />
         </div>
-      </div>
+      </section>
 
       <section className="grid md:grid-cols-2 gap-8">
         <div className="space-y-6">
           <h2 className="text-2xl font-semibold text-gray-900">
-            Hoitohuone Zenni
+            Hoitohuone Zen&apos;ni
           </h2>
 
           <div className="space-y-4">
@@ -47,8 +59,8 @@ export default function ContactPage() {
             <div>
               <h3 className="font-semibold text-gray-900 mb-2">Sähköposti</h3>
               <p className="text-gray-700">
-                <a href="mailto:Huttunen.jenni@gmail.com" className="hover:underline">
-                  Huttunen.jenni@gmail.com
+                <a href="mailto:hoitohuonezenni@gmail.com" className="hover:underline">
+                  hoitohuonezenni@gmail.com
                 </a>
               </p>
             </div>
@@ -90,58 +102,30 @@ export default function ContactPage() {
         </div>
 
         <div className="space-y-6">
+          {/* Aukioloajat hidden until real hours exist; booking times come from Vello. */}
           <h2 className="text-2xl font-semibold text-gray-900">
-            Aukioloajat
+            Ajanvaraus
           </h2>
-          <div className="space-y-2 text-gray-700">
-            <div className="flex justify-between">
-              <span>Maanantai - Perjantai</span>
-              <span className="font-medium">[Ajat]</span>
-            </div>
-            <div className="flex justify-between">
-              <span>Lauantai</span>
-              <span className="font-medium">[Ajat]</span>
-            </div>
-            <div className="flex justify-between">
-              <span>Sunnuntai</span>
-              <span className="font-medium">Suljettu</span>
-            </div>
-          </div>
           <p className="text-sm text-gray-600">
             Ajanvaraus tapahtuu verkkovarausjärjestelmän kautta.
           </p>
+          <Link
+            href="/ajanvaraus#varaa"
+            className="block sm:inline-block text-center px-8 py-4 bg-zen-deep text-white rounded-lg hover:bg-zen transition-colors font-medium"
+          >
+            Varaa aika
+          </Link>
         </div>
       </section>
 
-      <section className="pt-8 border-t border-gray-200">
-        <h2 className="text-2xl font-semibold text-gray-900 mb-6">
-          Löydä perille
-        </h2>
-        {/* Google Maps embed */}
-        <div className="rounded-lg overflow-hidden h-96 w-full">
-          <iframe
-            src="https://maps.google.com/maps?q=Salpapuistonkatu+7,+53850+Lappeenranta&output=embed"
-            width="100%"
-            height="100%"
-            style={{ border: 0 }}
-            allowFullScreen
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-          />
-        </div>
-        <div className="mt-4">
-          <p className="text-gray-700">
-            Hoitohuone sijaitsee Lappeenrannassa, Salpapuistonkatu 7. Pysäköintipaikkoja löytyy kadun varrelta.
-          </p>
-        </div>
-      </section>
-
-      <section className="pt-8 border-t border-gray-200">
-        <h2 className="text-2xl font-semibold text-gray-900 mb-6">
-          Ota yhteyttä
-        </h2>
-        <ContactForm />
-      </section>
+      {SHOW_CONTACT_FORM && (
+        <section className="pt-8 border-t border-gray-200">
+          <h2 className="text-2xl font-semibold text-gray-900 mb-6">
+            Ota yhteyttä
+          </h2>
+          <ContactForm />
+        </section>
+      )}
     </div>
   );
 }

@@ -1,10 +1,18 @@
 import Link from 'next/link';
 
+// Facts checked 2026-12-01 against suomenenergiahoitajat.fi (the method's developer).
+// Removed unsupported claims: "noin 30 tekniikkaa", "kehitettiin 2011" (2011 = teaching start),
+// "seitsemän kurssia", "yli 40 hoitomuotoa", "lääketieteen ammattilaisten kiinnostus", "erinomaisia tuloksia".
+
+// Condition list (masennus, ahdistus, traumat...) reads as health claims about illnesses.
+// Disabled until Jenni decides the wording. Set to true to show it again.
+const SHOW_CONDITION_LIST = false;
+
 export default function BodyMindPage() {
   return (
     <div className="space-y-12">
       <section className="space-y-6">
-        <h1 className="text-4xl lg:text-5xl font-semibold text-gray-900 leading-tight">
+        <h1 className="font-serif text-4xl lg:text-5xl font-semibold text-zen-deep leading-tight">
           BodyMind Energy Balancing Method
         </h1>
         <p className="text-xl text-gray-600 leading-relaxed">
@@ -13,86 +21,75 @@ export default function BodyMindPage() {
       </section>
 
       <section className="space-y-6 pt-8 border-t border-gray-200">
-        <h2 className="text-3xl font-semibold text-gray-900">
-          Mikä on BodyMind?
+        <h2 className="font-serif text-3xl font-semibold text-zen-deep">
+          Mitä on BodyMind?
         </h2>
         <div className="space-y-4 text-gray-700 leading-relaxed">
           <p>
-            BodyMind Energy Balancing Method on suomalainen energiahoitomenetelmä,
-            joka yhdistää noin 30 erilaista tekniikkaa kattavaksi hoitokokonaisuudeksi.
-            Menetelmä kehitettiin vuonna 2011, ja se on herättänyt kiinnostusta sekä
-            lääketieteen ammattilaisten että tavallisten ihmisten keskuudessa
-            vaikuttavuutensa ansiosta.
+            BodyMind Energy Balancing Method on Suomen Energiahoitajien kehittämä
+            energiahoitomenetelmä, joka yhdistää useita eri tekniikoita kattavaksi
+            hoitokokonaisuudeksi. Menetelmää on opetettu vuodesta 2011.
           </p>
           <p>
             Toisin kuin monet yksittäiseen tekniikkaan perustuvat hoitomuodot,
-            BodyMind tarjoaa hoitajalle laajan työkalupakin, jonka avulla voidaan
-            käsitellä monenlaisia ongelmia yksilöllisesti. Menetelmä sisältää
-            tekniikoiden lisäksi syvällistä ymmärrystä siitä, mistä kehon ongelmat
-            kumpuavat ja miten ne ilmenevät kehossa ja mielessä.
+            BodyMind tarjoaa hoitajalle laajan työkalupakin, jonka avulla hoito
+            voidaan koota yksilöllisesti kunkin asiakkaan tilanteen mukaan.
           </p>
         </div>
       </section>
 
       <section className="space-y-6 pt-8 border-t border-gray-200">
-        <h2 className="text-3xl font-semibold text-gray-900">
+        <h2 className="font-serif text-3xl font-semibold text-zen-deep">
           Kokonaisvaltainen lähestymistapa
         </h2>
 
-        <div className="bg-gray-100 rounded-lg h-64 lg:h-80 flex items-center justify-center">
-          <p className="text-gray-400 text-center px-4">
-            Kuva: Kädet, tasapaino, tai kokonaisvaltaisuutta kuvaava rauhoittava kuva
-          </p>
-        </div>
-
         <div className="space-y-4 text-gray-700 leading-relaxed">
           <p>
-            BodyMind on holistinen energiahoitojärjestelmä, jossa asiakkaita
-            hoidetaan kaikilla tasoilla: fyysisellä, energeettisellä ja emotionaalisella.
-            Menetelmä yhdistää syvän ymmärryksen tehokkaaseen tekniikkaan, mikä tuottaa
-            erinomaisia tuloksia.
+            BodyMind on kokonaisvaltainen energiahoito, jossa huomioidaan sekä
+            fyysinen, energeettinen että emotionaalinen taso. Hoito alkaa yleensä
+            asentovirheiden mittauksella ja energeettisellä jäsenkorjauksella, minkä
+            jälkeen jatketaan asiakkaan tarpeen mukaan muilla tekniikoilla.
           </p>
           <p>
-            Hoitomuotoja, joita on käytetty BodyMind-menetelmän perustana, ovat muun
-            muassa Reiki, Body Code ja Emotion Code, EFT, Energy Medicine, hypnoosi
-            sekä Pranic healing. Menetelmä on jatkuvasti kehittyvä kokonaisuus,
-            jossa tekniikoita ja kurssisisältöjä kehitetään jatkuvasti uuden tiedon
-            karttuessa.
+            Ennen oman menetelmänsä luomista sen kehittäjät tutustuivat moniin
+            olemassa oleviin hoitomuotoihin, kuten Reikiin, Body Codeen ja Emotion
+            Codeen, EFT:hen, Energy Medicineen, hypnoosiin ja Pranic healingiin.
+            Menetelmä on jatkuvasti kehittyvä kokonaisuus.
           </p>
         </div>
       </section>
 
-      <section className="space-y-6 pt-8 border-t border-gray-200">
-        <h2 className="text-3xl font-semibold text-gray-900">
-          Mitä BodyMind voi hoitaa?
-        </h2>
-        <div className="space-y-4 text-gray-700 leading-relaxed">
-          <p>
-            BodyMind-menetelmän on raportoitu auttavan monenlaisiin oireisiin ja
-            haasteisiin:
-          </p>
-          <ul className="list-disc list-inside space-y-2 ml-4">
-            <li>Alaselkäkivut ja muut kivut</li>
-            <li>Unihäiriöt</li>
-            <li>Kaamosmasennus</li>
-            <li>Ahdistus ja masennus</li>
-            <li>Stressiin liittyvät oireet</li>
-            <li>Emotionaaliset traumat</li>
-            <li>Yleinen hyvinvoinnin tukeminen</li>
-          </ul>
-        </div>
-      </section>
+      {SHOW_CONDITION_LIST && (
+        <section className="space-y-6 pt-8 border-t border-gray-200">
+          <h2 className="font-serif text-3xl font-semibold text-zen-deep">
+            Mitä BodyMind voi hoitaa?
+          </h2>
+          <div className="space-y-4 text-gray-700 leading-relaxed">
+            <p>
+              BodyMind-menetelmän on raportoitu auttavan monenlaisiin oireisiin ja
+              haasteisiin:
+            </p>
+            <ul className="list-disc list-inside space-y-2 ml-4">
+              <li>Alaselkäkivut ja muut kivut</li>
+              <li>Unihäiriöt</li>
+              <li>Kaamosmasennus</li>
+              <li>Ahdistus ja masennus</li>
+              <li>Stressiin liittyvät oireet</li>
+              <li>Emotionaaliset traumat</li>
+              <li>Yleinen hyvinvoinnin tukeminen</li>
+            </ul>
+          </div>
+        </section>
+      )}
 
       <section className="space-y-6 pt-8 border-t border-gray-200">
-        <h2 className="text-3xl font-semibold text-gray-900">
+        <h2 className="font-serif text-3xl font-semibold text-zen-deep">
           Koulutus ja taustat
         </h2>
         <div className="space-y-4 text-gray-700 leading-relaxed">
           <p>
-            BodyMind-menetelmä opetetaan seitsemän kurssin aikana, joiden aikana
-            koulutetaan noin 30 tekniikkaa. Menetelmä kehitettiin laajan tutkimus-
-            ja testaustyön tuloksena, jossa analysoitiin yli 40 erilaista hoitomuotoa
-            ja niiden vaikuttavuutta.
+            Menetelmää opetetaan Suomen Energiahoitajien kursseilla. Jenni Huttunen
+            on kouluttautunut Suomen energiahoitajaksi.
           </p>
           <p>
             Lisätietoja BodyMind-menetelmästä löydät{' '}
@@ -100,7 +97,7 @@ export default function BodyMindPage() {
               href="https://suomenenergiahoitajat.fi"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-gray-900 underline hover:text-gray-700"
+              className="text-zen underline underline-offset-4"
             >
               Suomen Energiahoitajat Oy:n verkkosivuilta
             </a>
@@ -110,16 +107,16 @@ export default function BodyMindPage() {
       </section>
 
       <section className="pt-8 border-t border-gray-200">
-        <div className="bg-gray-50 rounded-lg p-8 text-center space-y-4">
-          <h2 className="text-2xl font-semibold text-gray-900">
+        <div className="bg-zen-soft rounded-lg p-8 text-center space-y-4">
+          <h2 className="font-serif text-2xl font-semibold text-zen-deep">
             Kiinnostuitko BodyMind-hoidosta?
           </h2>
-          <p className="text-gray-600">
-            Varaa aika Hoitohuone Zenniin ja koe itse menetelmän vaikutukset
+          <p className="text-gray-700">
+            Varaa aika BodyMind-hoitoon
           </p>
           <Link
-            href="/ajanvaraus"
-            className="inline-block px-8 py-3 bg-gray-900 text-white rounded-lg hover:bg-gray-800 transition-colors"
+            href="/ajanvaraus#varaa"
+            className="block sm:inline-block text-center px-8 py-4 bg-zen-deep text-white rounded-lg hover:bg-zen transition-colors font-medium"
           >
             Varaa aika
           </Link>
