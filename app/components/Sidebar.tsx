@@ -4,11 +4,11 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
 const navItems = [
-  { href: '/', label: 'Energiahoito' },
+  { href: '/', label: 'Etusivu' },
   { href: '/bodymind', label: 'BodyMind' },
-  { href: '/minusta', label: 'Minusta' },
+  // Hidden until content exists: { href: '/minusta', label: 'Minusta' },
   { href: '/ajanvaraus', label: 'Ajanvaraus ja hinnasto' },
-  { href: '/arvostelut', label: 'Kokemuksia' },
+  // Hidden until content exists: { href: '/arvostelut', label: 'Kokemuksia' },
   { href: '/yhteystiedot', label: 'Yhteystiedot' },
 ];
 
@@ -20,7 +20,7 @@ export default function Sidebar() {
       <div className="mb-12">
         <Link href="/">
           <h1 className="text-2xl font-semibold text-gray-900 cursor-pointer hover:text-gray-700 transition-colors">
-            Hoitohuone Zenni
+            Hoitohuone Zen&apos;ni
           </h1>
         </Link>
       </div>

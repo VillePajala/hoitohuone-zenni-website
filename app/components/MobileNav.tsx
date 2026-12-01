@@ -5,11 +5,11 @@ import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 
 const navItems = [
-  { href: '/', label: 'Energiahoito' },
+  { href: '/', label: 'Etusivu' },
   { href: '/bodymind', label: 'BodyMind' },
-  { href: '/minusta', label: 'Minusta' },
+  // Hidden until content exists: { href: '/minusta', label: 'Minusta' },
   { href: '/ajanvaraus', label: 'Ajanvaraus ja hinnasto' },
-  { href: '/arvostelut', label: 'Kokemuksia' },
+  // Hidden until content exists: { href: '/arvostelut', label: 'Kokemuksia' },
   { href: '/yhteystiedot', label: 'Yhteystiedot' },
 ];
 
@@ -22,7 +22,7 @@ export default function MobileNav() {
       <div className="flex items-center justify-between px-6 py-4">
         <Link href="/">
           <h1 className="text-xl font-semibold text-gray-900 cursor-pointer hover:text-gray-700 transition-colors">
-            Hoitohuone Zenni
+            Hoitohuone Zen&apos;ni
           </h1>
         </Link>
 

@@ -25,7 +25,7 @@ export async function POST(request: NextRequest) {
     // TODO: Configure email sending
     // For now, we'll use nodemailer with Gmail SMTP
     // You'll need to set up environment variables:
-    // - EMAIL_USER: Your Gmail address (Huttunen.jenni@gmail.com)
+    // - EMAIL_USER: Your Gmail address (hoitohuonezenni@gmail.com)
     // - EMAIL_PASS: App-specific password from Google
     //
     // To generate an app password:
@@ -40,7 +40,7 @@ export async function POST(request: NextRequest) {
     const transporter = nodemailer.createTransport({
       service: 'gmail',
       auth: {
-        user: process.env.EMAIL_USER || 'Huttunen.jenni@gmail.com',
+        user: process.env.EMAIL_USER || 'hoitohuonezenni@gmail.com',
         pass: process.env.EMAIL_PASS || '',
       },
     });
@@ -50,7 +50,7 @@ export async function POST(request: NextRequest) {
       console.log('Contact form submission:', { name, email, message });
       return NextResponse.json(
         {
-          error: 'Sähköpostin lähetys ei ole vielä konfiguroitu. Ota yhteyttä suoraan osoitteeseen Huttunen.jenni@gmail.com'
+          error: 'Sähköpostin lähetys ei ole vielä konfiguroitu. Ota yhteyttä suoraan osoitteeseen hoitohuonezenni@gmail.com'
         },
         { status: 503 }
       );
@@ -59,7 +59,7 @@ export async function POST(request: NextRequest) {
     // Send email
     await transporter.sendMail({
       from: process.env.EMAIL_USER,
-      to: 'Huttunen.jenni@gmail.com',
+      to: 'hoitohuonezenni@gmail.com',
       replyTo: email,
       subject: `Yhteydenotto verkkosivulta: ${name}`,
       text: `
