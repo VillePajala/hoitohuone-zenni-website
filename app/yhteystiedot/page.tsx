@@ -1,5 +1,12 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import ContactForm from '../components/ContactForm';
+
+export const metadata: Metadata = {
+  title: 'Yhteystiedot',
+  description: "Hoitohuone Zen'ni, Salpapuistonkatu 7, 53850 Lappeenranta. Puh. 040 801 8707.",
+  alternates: { canonical: '/yhteystiedot' },
+};
 
 // Contact form disabled: sending needs EMAIL_USER + EMAIL_PASS (Gmail app password) in Vercel,
 // which are not set, so the form only returns an error. Set to true once configured.

@@ -1,4 +1,11 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
+
+export const metadata: Metadata = {
+  title: 'BodyMind energiahoito',
+  description: 'Mitä on BodyMind-energiahoito? Lähihoito Lappeenrannassa tai etähoito kotoa käsin.',
+  alternates: { canonical: '/bodymind' },
+};
 
 // Facts checked 2026-12-01 against suomenenergiahoitajat.fi (the method's developer).
 // Removed unsupported claims: "noin 30 tekniikkaa", "kehitettiin 2011" (2011 = teaching start),

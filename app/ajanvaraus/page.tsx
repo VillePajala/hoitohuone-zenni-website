@@ -1,4 +1,11 @@
+import type { Metadata } from 'next';
 import BookingSection from './BookingSection';
+
+export const metadata: Metadata = {
+  title: 'Hinnasto ja ajanvaraus',
+  description: 'BodyMind energiahoito, etähoito ja konsultaatio. Katso hinnat ja varaa aika verkossa.',
+  alternates: { canonical: '/ajanvaraus' },
+};
 
 // Sections waiting for content (peruutusehdot, FAQ). Set to true when the texts exist.
 const SHOW_DRAFT_SECTIONS = false;

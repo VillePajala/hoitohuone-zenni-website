@@ -1,4 +1,8 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
+
+// Hidden page with placeholder content: keep out of Google until it has real content.
+export const metadata: Metadata = { robots: { index: false, follow: false } };
 
 export default function TestimonialsPage() {
   // Placeholder testimonials

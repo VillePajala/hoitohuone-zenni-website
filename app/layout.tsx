@@ -17,7 +17,9 @@ const cormorant = Cormorant_Garamond({
 });
 
 export const metadata: Metadata = {
-  title: "Hoitohuone Zen'ni",
+  // Real domain, so Google treats hoitohuonezenni.com as the main address (not the vercel.app one).
+  metadataBase: new URL("https://hoitohuonezenni.com"),
+  title: { default: "Hoitohuone Zen'ni", template: "%s | Hoitohuone Zen'ni" },
   // Text shown under the link in Google results and in link previews. Same as the front page subtitle.
   description: "Kokonaisvaltaista hyvinvointia keholle ja mielelle",
   openGraph: {
