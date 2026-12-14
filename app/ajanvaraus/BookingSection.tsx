@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 
 // Prices mirror Vello (vello.fi/hoitohuonezenni). Update both when prices change.
@@ -103,6 +104,17 @@ export default function BookingSection() {
           <p className="text-gray-700">
             <strong>Maksutavat:</strong> Käteinen, MobilePay ja korttimaksu (myös lähimaksu)
           </p>
+        </div>
+        <div className="rounded-lg border border-gray-200 bg-white p-5 space-y-4">
+          <h3 className="font-serif text-2xl font-semibold text-zen-deep">Lahjakortti</h3>
+          <Image
+            src="/lahjakortti.jpg"
+            alt="Hoitohuone Zen'nin lahjakortti"
+            width={1344}
+            height={756}
+            sizes="(min-width: 1024px) 800px, 100vw"
+            className="w-full h-auto rounded-md"
+          />
         </div>
       </section>
 
